@@ -307,9 +307,10 @@ public class ShowNode extends BaseDialog {
 
     private static UUID toGUID(byte[] bytes, int offset) {
         ByteBuffer byteBuffer = ByteBuffer.wrap(bytes, offset, 16).order(ByteOrder.LITTLE_ENDIAN);
-        long high = byteBuffer.getInt();
-        long mid = byteBuffer.getShort();
-        long version = byteBuffer.getShort();
+        // [MS-OXCDATA] 2.5.1 defines FlatUID as little-endian; preserve unsigned field values.
+        long high = Integer.toUnsignedLong(byteBuffer.getInt());
+        long mid = Short.toUnsignedInt(byteBuffer.getShort());
+        long version = Short.toUnsignedInt(byteBuffer.getShort());
         byteBuffer.order(ByteOrder.BIG_ENDIAN);
         long low = byteBuffer.getLong();
         return new UUID(high << 32 | mid << 16 | version, low);
