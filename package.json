@@ -1,0 +1,7 @@
+{
+  "name": "msgviewer",
+  "version": "1.0.0",
+  "dependencies": {
+    "skills": "^1.12.2"
+  }
+}

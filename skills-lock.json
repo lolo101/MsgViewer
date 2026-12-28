@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "windows-protocols": {
+      "commit": "15b1926cd8804c48aa9453640cdc30b38f7c4791",
+      "computedHash": "1d1af134db2dea117084023929a95f30ff5da9958f5bd8a4954235e8afef9579",
+      "skillPath": "skills/windows-protocols/SKILL.md",
+      "source": "awakecoding/openspecs",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
